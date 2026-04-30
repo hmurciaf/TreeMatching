@@ -44,6 +44,8 @@
  * 
  */
 
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -76,8 +78,17 @@ class NodeTree<T> {
 }
 
 public class Main {
-    public static void main(String[] args) {
-        NodeTree arbol = new NodeTree(5);
+    public static void main(String[] args) throws Exception {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 
+        int n = Integer.parseInt(br.readLine());
+
+        NodeTree root = new NodeTree(Integer.parseInt(br.readLine()));
+        NodeTree active = root;
+        for (int i = 0; i < n-1; i++) {
+            active.addChild(Integer.parseInt(br.readLine()));
+            active.addChild(Integer.parseInt(br.readLine()));
+            
+        }
     }
 }
