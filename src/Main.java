@@ -16,7 +16,7 @@
  * 
  * Output
  * 
- * Print one integer: the maximum number of pairs.
+ * Print one integer: the maximum number of pairs. (the tree's height, I say)
  * 
  * Constraints
  *   1 ≤ n ≤ 2·10^5
@@ -35,9 +35,49 @@
  * 2
  * 
  * Explanation: One possible matching is (1,2) and (3,4).
+ * 
+ *        1
+ *       / \
+ *      2   3
+ *         / \
+ *        4   5
+ * 
  */
+
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Arrays;
+
+class NodeTree<T> {
+    T data;
+    List<NodeTree> hijos;
+
+    NodeTree(T data) {
+        this.data = data;
+        hijos = new ArrayList<NodeTree>();
+    }
+
+    void addChild(T data) {
+        hijos.add(new NodeTree(data));
+    }
+
+    int height() {
+        if (this == null)
+            return -1; // Árbol vacío
+        // Calcular altura de cada subárbol
+        int size = hijos.size();
+        int high[] = new int[size];
+        for (int i = 0; i < size; i++) {
+            high[i] = hijos.get(i).height();
+        }
+        // Usar la mayor altura + 1 <<
+        return Arrays.stream(high).max().getAsInt() + 1;
+    }
+}
+
 public class Main {
     public static void main(String[] args) {
-        
+        NodeTree arbol = new NodeTree(5);
+
     }
 }
